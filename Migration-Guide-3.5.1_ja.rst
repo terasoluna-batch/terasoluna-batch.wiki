@@ -42,29 +42,32 @@ HibernateValidatorがEL式を評価できず、例外が発生していた不具
 
 DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
 Collector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
+
 ※入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
 DBからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
     :header-rows: 1
-    :widths: 60 25 15 
+    :widths: 40 50 15 
  
     * - 変更箇所
       - 3.5.0
       - 3.5.1
     * - Collector#nextからスローされる例外
       - SystemException
-      - 原因例外
+         →原因例外 (InvocationTargetException)
+          →原因例外 (DataAccessException)
+      - DataAccessException
     * - postprocessExceptionの引数に渡される例外
       - InvocationTargetException
-      - 原因例外
+         →原因例外 (DataAccessException)
+      - DataAccessException
 
-原因例外とは、例えば、DB接続ができない場合、MyBatisによりCannotGetJdbcConnectionExceptionをラップした
-MyBatisSystemExceptionが原因例外としてスローされます。
-3.5.0ではMyBatisSystemExceptionをラップしたInvocationTargetExceptionがスローされるため、
-一度Throwable#getCauseを呼び出してMyBatisSystemExceptionを取得する必要がありましたが、
-3.5.1ではThrowable#getCauseを呼び出すことなくMyBatisSystemExceptionを取得できます。
+※DataAccessExceptionはDAOのメソッド実行中に発生する例外です。
+実際にスローされる例外はMyBatisSystemExceptionや、BadSqlGrammarException等のサブクラスです。
+
+※ 原因例外とはThrowable#getCauseを呼び出して取得できる例外のことです。
 
 3.5.0から3.5.1への移行手順
 --------------------------------------------------------------------------------
