@@ -325,7 +325,7 @@ ValidationMessages.propertiesのメッセージを修正したため、
   org.hibernate.validator.constraints.Mod11Check.message              = The check digit for ${validatedValue} is invalid, Modulo 11 checksum failed
   org.hibernate.validator.constraints.ModCheck.message                = The check digit for ${validatedValue} is invalid, ${modType} checksum failed
 
-[Step 4] 入力データ取得機能(コレクタ)を使用してDBからデータを取得している例外処理の見直し
+[Step 4] 入力データ取得機能(コレクタ)を使用してDBからデータを取得している部分の例外処理の見直し
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
