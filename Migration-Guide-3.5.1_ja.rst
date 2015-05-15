@@ -81,7 +81,7 @@ DBからデータを取得した後に入力チェックを実施するため、
          Caused by: DataAccessException
       - DataAccessException
 
-※DataAccessExceptionはDAOのメソッド実行中に発生する例外です。
+※DataAccessExceptionはDAOのメソッド実行中に発生する例外の共通の親クラスです。
 実際にスローされる例外はDataAccessExceptionのサブクラス(MyBatisSystemExceptionやBadSqlGrammarException等)です。
 
 3.5.0から3.5.1への移行手順
@@ -115,7 +115,7 @@ DBからデータを取得した後に入力チェックを実施するため、
       - ValidationMessages.propertiesの差し替え
       - **Required by case**
     * - 4.
-      - 入力データ取得機能(コレクタ)を使用してDBからデータを取得しているBLogic例外処理の見直し
+      - 入力データ取得機能(コレクタ)を使用してDBからデータを取得している例外処理の見直し
       - **Required by case**
 
 [Step 1] 依存ライブラリの更新
@@ -173,7 +173,7 @@ TERASOLUNA Batch Framework for Java (3.5.x)の共通ライブラリと依存ラ�
   <!-- omitted -->
   </properties>
 
-<dependencies>セクションからjavax.el-apiの依存定義を削除してください。
+<dependencies>セクションからExpression Language API (javax.el-api)の依存定義を削除してください。
 
 【変更前】
 
@@ -252,7 +252,7 @@ Spring IO Platformのバージョンは、3.5.0同様、1.1.1.RELEASEを使用�
   <!-- omitted -->
   </properties>
 
-次に、<dependencyManagement>セクションのSpring IO Platformの<version>タグで指定している
+次に、<dependencyManagement>セクションのSpring IO Platform (platform-bom)の<version>タグで指定している
 値を新しく追加したプロパティに置き換えてください。
 
 【変更前】
@@ -305,7 +305,7 @@ ValidationMessages.propertiesのメッセージを修正したため、
 入力エラーメッセージの追加等を行っている場合は、変更をマージしてください。
 
 変更されたメッセージは以下の4メッセージです。
-3.5.0では${value}(存在しないプロパティ)だった箇所を、3.5.1では${validateValue}(入力値)に修正しました。
+3.5.0では${value}(存在しないプロパティ)だった箇所を、3.5.1では${validateValue}(入力値が格納されたプロパティ)に修正しました。
 
 【変更前】
 
@@ -325,7 +325,7 @@ ValidationMessages.propertiesのメッセージを修正したため、
   org.hibernate.validator.constraints.Mod11Check.message              = The check digit for ${validatedValue} is invalid, Modulo 11 checksum failed
   org.hibernate.validator.constraints.ModCheck.message                = The check digit for ${validatedValue} is invalid, ${modType} checksum failed
 
-[Step 4] 入力データ取得機能(コレクタ)を使用してDBからデータを取得しているBLogic例外処理の見直し
+[Step 4] 入力データ取得機能(コレクタ)を使用してDBからデータを取得している例外処理の見直し
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
