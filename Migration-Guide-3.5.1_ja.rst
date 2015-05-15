@@ -24,21 +24,38 @@ FastFileUtility#copyFileを使用して約2GB以上のファイルをコピー�
 ファイルアクセス機能の上書き設定フラグに関する不具合を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ファイルアクセス機能の各種FileUpdateDAOまたは各種FileLineWriterを使用してファイル出力を行う際、
-ファイル行オブジェクトのファイル上書きフラグの設定では上書きになっていても、
+ファイル行オブジェクトのファイル上書きフラグの設定では上書きになっていても
+(@FileFormatアノテーションで、「overWriteFlg = true」を明示的に指定していても)、
 File#delete処理に失敗する状況では、既存のファイルに追記してしまっていた不具合を修正しました。
 
 入力チェック機能の不具合を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.EL式を使用したメッセージを出力する検証アノテーションを使用した入力チェックでエラーが発生した場合、
-HibernateValidatorがEL式を評価できず、例外が発生していた不具合を修正しました。
+1.EL式を使用したメッセージを出力する検証アノテーションを使用した入力チェックで入力エラーが発生した場合、
+EL式を評価できず、例外が発生していた不具合を修正しました。
+
+出力される例外
+
+.. code-block:: java
+
+  [WAL025007] An exception occurred.
+  jp.terasoluna.fw.exception.SystemException: 
+  // omitted
+    Caused by: java.lang.NoSuchMethodError: javax.el.ELContext.notifyBeforeEvaluation(Ljava/lang/String;)V
 
 2.入力チェックの@CreditCardNumberを使用した入力チェックでエラーが発生した場合、
 不要なWARNメッセージが出力されていたのを修正しました。
 
+出力されるWARNメッセージ
+
+.. code-block:: java
+
+  HV000129: EL expression '${value}' references an unknown property
+  javax.el.PropertyNotFoundException: Cannot find property value
+
+
 入力データ取得機能(コレクタ)を使用しDBからのデータを取得する際に例外が発生した場合の挙動を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-入力データ取得機能(コレクタ)を使用しDBからデータを取得する際に例外が発生した場合
-(DaoCollectorまたはDaoValidateCollectorを使用し、DAOのメソッド実行中に例外が発生した場合)の挙動を修正しました。
+DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得する際に例外が発生した場合の挙動を修正しました。
 
 DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
 Collector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
@@ -56,18 +73,16 @@ DBからデータを取得した後に入力チェックを実施するため、
       - 3.5.1
     * - Collector#nextからスローされる例外
       - SystemException
-         →原因例外 (InvocationTargetException)
-          →原因例外 (DataAccessException)
+         Caused by: InvocationTargetException
+          Caused by: DataAccessException
       - DataAccessException
     * - postprocessExceptionの引数に渡される例外
       - InvocationTargetException
-         →原因例外 (DataAccessException)
+         Caused by: DataAccessException
       - DataAccessException
 
 ※DataAccessExceptionはDAOのメソッド実行中に発生する例外です。
-実際にスローされる例外はMyBatisSystemExceptionや、BadSqlGrammarException等のサブクラスです。
-
-※ 原因例外とはThrowable#getCauseを呼び出して取得できる例外のことです。
+実際にスローされる例外はDataAccessExceptionのサブクラス(MyBatisSystemExceptionやBadSqlGrammarException等)です。
 
 3.5.0から3.5.1への移行手順
 --------------------------------------------------------------------------------
@@ -147,7 +162,7 @@ TERASOLUNA Batch Framework for Java (3.5.x)の共通ライブラリと依存ラ�
   <!-- omitted -->
   </properties>
 
-【変更前】
+【変更後】
 
 .. code-block:: xml
 
@@ -170,13 +185,13 @@ TERASOLUNA Batch Framework for Java (3.5.x)の共通ライブラリと依存ラ�
           <groupId>org.hibernate</groupId>
           <artifactId>hibernate-validator</artifactId>
       </dependency>
-  <!-- ### Need to delete ###
+  <!-- ### Need to delete (from here) ### -->
       <dependency>
           <groupId>javax.el</groupId>
           <artifactId>javax.el-api</artifactId>
           <scope>runtime</scope>
       </dependency>
-  -->
+  <!-- ### Need to delete (to here) ### -->
       <dependency>
           <groupId>org.glassfish</groupId>
           <artifactId>javax.el</artifactId>
@@ -290,7 +305,7 @@ ValidationMessages.propertiesのメッセージを修正したため、
 入力エラーメッセージの追加等を行っている場合は、変更をマージしてください。
 
 変更されたメッセージは以下の4メッセージです。
-3.5.0では${value}(存在しないEL式)だった箇所を、3.5.1では${validateValue}(入力値を取得するEL式)に修正しました。
+3.5.0では${value}(存在しないプロパティ)だった箇所を、3.5.1では${validateValue}(入力値)に修正しました。
 
 【変更前】
 
@@ -318,6 +333,8 @@ ValidationMessages.propertiesのメッセージを修正したため、
 
 **[変更方法]**
 
-入力データ取得機能(コレクタ)を使用してDBからデータを取得しているBLogicで、
+DaoCollectorまたはDaoValidateCollectorを使用してDBからデータを取得しているBLogicで、
 データ取得時の例外処理を行っている場合は、異常データを入力した際の挙動に問題がないか十分に確認し、
 影響がある場合は適切に対応してください。
+
+DaoCollectorPrePostProcess#postprocessExceptionを使用して例外処理を行っている場合は、併せて確認してください。
