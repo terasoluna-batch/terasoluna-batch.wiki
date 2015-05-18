@@ -5,7 +5,7 @@ terasoluna-batch-wiki
 
 移行手順書
 ----------
-3.5.xのテンプレートは[こちら](http://10.68.254.64:8888/terasoluna-batch/terasoluna-batch-wiki/blob/master/Migration-Guide-3.5.x_locale.rst)
+3.5.xのテンプレートは[こちら](http://10.68.254.64:8888/terasoluna-batch/terasoluna-batch-wiki/blob/master/template/Migration-Guide-3.5.x_ja.rst)
 
 $old version$、$new version$は対象バージョンに置換してください。
 移行手順は、必須／条件付き必須／推奨手順でそれぞれ別に用意しています。
