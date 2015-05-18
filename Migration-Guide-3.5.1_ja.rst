@@ -57,8 +57,8 @@ EL式を評価できず、例外が発生していた不具合を修正しまし
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得する際に例外が発生した場合の挙動を修正しました。
 
-DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
-Collector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
+DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、 
+DaoCollector#next、DaoValidateCollector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
 
 なお、入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
 DBからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
@@ -71,7 +71,8 @@ DBからデータを取得した後に入力チェックを実施するため、
     * - 変更箇所
       - 3.5.0
       - 3.5.1
-    * - Collector#nextからスローされる例外
+    * - DaoCollector#next、
+        DaoValidateCollector#nextからスローされる例外
       - SystemException
          Caused by: InvocationTargetException
           Caused by: DataAccessException(※)
@@ -333,8 +334,6 @@ ValidationMessages.propertiesのメッセージを修正したため、
 
 **[変更方法]**
 
-DaoCollectorまたはDaoValidateCollectorを使用してDBからデータを取得しているBLogicで、
-データ取得時の例外処理を行っている場合は、異常系の挙動に影響がないか十分に確認し、
-影響がある場合は適切に対応してください。
-
-DaoCollectorPrePostProcess#postprocessExceptionを使用して例外処理を行っている場合は、併せて確認してください。
+DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
+DaoCollector#next、DaoValidateCollector#nextからスローされる例外が変更されたことに伴い、
+例外処理に影響がないか十分確認し、影響がある場合は適切に対応してください。
