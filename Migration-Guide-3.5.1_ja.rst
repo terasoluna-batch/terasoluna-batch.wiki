@@ -114,7 +114,7 @@ DBからデータを取得した後に入力チェックを実施するため、
       - **Required**
     * - 3.
       - ValidationMessages.propertiesの差し替え
-      - **Required by case**
+      - **Required**
     * - 4.
       - 入力データ取得機能(コレクタ)を使用してDBからデータを取得している部分の例外処理の見直し
       - **Required by case**
