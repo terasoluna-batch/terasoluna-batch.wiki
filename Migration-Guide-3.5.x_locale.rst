@@ -75,7 +75,7 @@ TERASOLUNA Batch Framework for Java (3.5.x)の共通ライブラリと依存ラ�
       - Remarks
     * - TERASOLUNA Batch Framework for Java (3.5.x) Library
       - $old version$.RELEASE
-      - **$new version$**
+      - **$new version$.RELEASE**
       -
 
 **[手順の必要なケース]**
