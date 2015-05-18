@@ -60,7 +60,7 @@ DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得�
 DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
 Collector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
 
-※入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
+なお、入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
 DBからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
@@ -74,12 +74,12 @@ DBからデータを取得した後に入力チェックを実施するため、
     * - Collector#nextからスローされる例外
       - SystemException
          Caused by: InvocationTargetException
-          Caused by: DataAccessException
-      - DataAccessException
+          Caused by: DataAccessException(※)
+      - DataAccessException(※)
     * - postprocessExceptionの引数に渡される例外
       - InvocationTargetException
-         Caused by: DataAccessException
-      - DataAccessException
+         Caused by: DataAccessException(※)
+      - DataAccessException(※)
 
 ※DataAccessExceptionはDAOのメソッド実行中に発生する例外の共通の親クラスです。
 実際にスローされる例外はDataAccessExceptionのサブクラス(MyBatisSystemExceptionやBadSqlGrammarException等)です。
@@ -334,7 +334,7 @@ ValidationMessages.propertiesのメッセージを修正したため、
 **[変更方法]**
 
 DaoCollectorまたはDaoValidateCollectorを使用してDBからデータを取得しているBLogicで、
-データ取得時の例外処理を行っている場合は、異常データを入力した際の挙動に問題がないか十分に確認し、
+データ取得時の例外処理を行っている場合は、異常系の挙動に影響がないか十分に確認し、
 影響がある場合は適切に対応してください。
 
 DaoCollectorPrePostProcess#postprocessExceptionを使用して例外処理を行っている場合は、併せて確認してください。
