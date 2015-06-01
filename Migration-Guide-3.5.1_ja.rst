@@ -15,7 +15,7 @@
 * FastFileUtility#copyFileの不具合を修正
 * ファイルアクセス機能の上書き設定フラグに関する不具合を修正
 * 入力チェック機能の不具合を修正
-* 入力データ取得機能(コレクタ)を使用しDBからのデータを取得する際に例外が発生した場合の挙動を修正
+* 入力データ取得機能(コレクタ)を使用しDBからデータを取得する際にDAOから例外が発生した場合の挙動を修正
 
 FastFileUtility#copyFileの不具合を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -53,15 +53,17 @@ EL式を評価できず、例外が発生していた不具合を修正しまし
   javax.el.PropertyNotFoundException: Cannot find property value
 
 
-入力データ取得機能(コレクタ)を使用しDBからのデータを取得する際に例外が発生した場合の挙動を修正
+入力データ取得機能(コレクタ)を使用しDBからデータを取得する際にDAOから例外が発生した場合の挙動を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得する際に例外が発生した場合の挙動を修正しました。
-
-DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、 
-DaoCollector#next、DaoValidateCollector#nextからスローされる例外を3.5.0と3.5.1で次の通り変更しました。
+DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得する際にDAOから例外が発生した場合の挙動を修正しました。
 
 なお、入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
-DBからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
+DAOからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
+
+影響を受けるメソッドは次の通りです。
+ * DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外
+ * DaoCollector、DaoValidateCollectorのデータ取得メソッド
+  (next/getNext/getCurrent)からスローされる例外
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
@@ -71,8 +73,7 @@ DBからデータを取得した後に入力チェックを実施するため、
     * - 変更箇所
       - 3.5.0
       - 3.5.1
-    * - DaoCollector#next、
-        DaoValidateCollector#nextからスローされる例外
+    * - DaoCollector、DaoValidateCollectorのデータ取得メソッドからスローされる例外
       - SystemException
          Caused by: InvocationTargetException
           Caused by: DataAccessException(※)
@@ -337,5 +338,5 @@ ValidationMessages.propertiesのメッセージを修正したため、
 **[変更方法]**
 
 DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
-DaoCollector#next、DaoValidateCollector#nextからスローされる例外が変更されたことに伴い、
+DaoCollector、DaoValidateCollectorのデータ取得メソッド(next/getNext/getCurrent)からスローされる例外が変更されたことに伴い、
 例外処理に影響がないか十分確認し、影響がある場合は適切に対応してください。
