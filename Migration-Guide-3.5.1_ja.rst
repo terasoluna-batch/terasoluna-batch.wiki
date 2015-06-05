@@ -63,7 +63,7 @@ DAOからデータを取得した後に入力チェックを実施するため�
 影響を受けるメソッドは次の通りです。
  * DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外
  * DaoCollector、DaoValidateCollectorのデータ取得メソッド\
-  (next/getNext/getCurrent)からスローされる例外
+   (next/getNext/getCurrent)からスローされる例外
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
