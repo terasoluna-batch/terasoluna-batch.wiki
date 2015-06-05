@@ -23,14 +23,14 @@ FastFileUtility#copyFileを使用して約2GB以上のファイルをコピー�
 
 ファイルアクセス機能の上書き設定フラグに関する不具合を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ファイルアクセス機能の各種FileUpdateDAOまたは各種FileLineWriterを使用してファイル出力を行う際、
-ファイル行オブジェクトのファイル上書きフラグの設定では上書きになっていても
-(@FileFormatアノテーションで、「overWriteFlg = true」を明示的に指定していても)、
+ファイルアクセス機能の各種FileUpdateDAOまたは各種FileLineWriterを使用してファイル出力を行う際、\
+ファイル行オブジェクトのファイル上書きフラグの設定では上書きになっていても\
+(@FileFormatアノテーションで、「overWriteFlg = true」を明示的に指定していても)、\
 File#delete処理に失敗する状況では、既存のファイルに追記してしまっていた不具合を修正しました。
 
 入力チェック機能の不具合を修正
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-1.EL式を使用したメッセージを出力する検証アノテーションを使用した入力チェックで入力エラーが発生した場合、
+1.EL式を使用したメッセージを出力する検証アノテーションを使用した入力チェックで入力エラーが発生した場合、\
 EL式を評価できず、例外が発生していた不具合を修正しました。
 
 出力される例外
@@ -42,7 +42,7 @@ EL式を評価できず、例外が発生していた不具合を修正しまし
   // omitted
     Caused by: java.lang.NoSuchMethodError: javax.el.ELContext.notifyBeforeEvaluation(Ljava/lang/String;)V
 
-2.入力チェックの@CreditCardNumberを使用した入力チェックでエラーが発生した場合、
+2.入力チェックの@CreditCardNumberを使用した入力チェックでエラーが発生した場合、\
 不要なWARNメッセージが出力されていたのを修正しました。
 
 出力されるWARNメッセージ
@@ -57,12 +57,12 @@ EL式を評価できず、例外が発生していた不具合を修正しまし
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 DaoCollectorまたはDaoValidateCollectorを使用しDBからデータを取得する際にDAOから例外が発生した場合の挙動を修正しました。
 
-なお、入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は
+なお、入力チェック機能を使用している場合に発生する入力エラー例外(ValidationErrorException)は\
 DAOからデータを取得した後に入力チェックを実施するため、本変更の影響をうけません。
 
 影響を受けるメソッドは次の通りです。
  * DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外
- * DaoCollector、DaoValidateCollectorのデータ取得メソッド
+ * DaoCollector、DaoValidateCollectorのデータ取得メソッド\
   (next/getNext/getCurrent)からスローされる例外
 
 .. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
@@ -83,7 +83,7 @@ DAOからデータを取得した後に入力チェックを実施するため�
          Caused by: DataAccessException(※)
       - DataAccessException(※)
 
-※DataAccessExceptionはDAOのメソッド実行中に発生する例外の共通の親クラスです。
+※DataAccessExceptionはDAOのメソッド実行中に発生する例外の共通の親クラスです。\
 実際にスローされる例外はDataAccessExceptionのサブクラス(MyBatisSystemExceptionやBadSqlGrammarException等)です。
 
 3.5.0から3.5.1への移行手順
@@ -149,8 +149,8 @@ TERASOLUNA Batch Framework for Java (3.5.x)の共通ライブラリと依存ラ�
 
 **[変更方法]**
 
-プロジェクトのpom.xmlを更新します。
-<properties>セクションの<terasoluna-fw-batch.version>のプロパティ値を
+プロジェクトのpom.xmlを更新します。\
+<properties>セクションの<terasoluna-fw-batch.version>のプロパティ値を\
 3.5.0.RELEASEから3.5.1.RELEASEに変更してください。
 
 【変更前】
@@ -231,8 +231,8 @@ mavenコマンドを使用して配布物を再生成しない場合は、配布
 
 [Step 2] Spring IO Platformバージョンのプロパティの追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-Spring IO Platformのバージョンについて、
-3.5.0では<dependency>タグの中に直接定義していましたが、
+Spring IO Platformのバージョンについて、\
+3.5.0では<dependency>タグの中に直接定義していましたが、\
 3.5.1ではio.spring.platform.versionプロパティを定義し、プロパティ値を参照するように修正しました。
 
 **[手順の必要なケース]**
@@ -241,8 +241,8 @@ Spring IO Platformのバージョンについて、
 
 **[変更方法]**
 
-プロジェクトのpom.xmlを更新します。
-<properties>セクションに<io.spring.platform.version>プロパティを追加してください。
+プロジェクトのpom.xmlを更新します。\
+<properties>セクションに<io.spring.platform.version>プロパティを追加してください。\
 Spring IO Platformのバージョンは、3.5.0同様、1.1.1.RELEASEを使用します。
 
 .. code-block:: xml
@@ -254,7 +254,7 @@ Spring IO Platformのバージョンは、3.5.0同様、1.1.1.RELEASEを使用�
   <!-- omitted -->
   </properties>
 
-次に、<dependencyManagement>セクションのSpring IO Platform (platform-bom)の<version>タグで指定している
+次に、<dependencyManagement>セクションのSpring IO Platform (platform-bom)の<version>タグで指定している\
 値を新しく追加したプロパティに置き換えてください。
 
 【変更前】
@@ -302,11 +302,11 @@ Spring IO Platformのバージョンは、3.5.0同様、1.1.1.RELEASEを使用�
 
 **[変更方法]**
 
-ValidationMessages.propertiesのメッセージを修正したため、
-プロジェクトのsrc/main/resources直下にあるValidationMessages.propertiesを差し替えてください。
+ValidationMessages.propertiesのメッセージを修正したため、\
+プロジェクトのsrc/main/resources直下にあるValidationMessages.propertiesを差し替えてください。\
 入力エラーメッセージの追加等を行っている場合は、変更をマージしてください。
 
-変更されたメッセージは以下の4メッセージです。
+変更されたメッセージは以下の4メッセージです。\
 3.5.0では${value}(存在しないプロパティを参照)だった箇所を、3.5.1では${validateValue}(入力値が格納されたプロパティを参照)に修正しました。
 
 【変更前】
@@ -337,6 +337,6 @@ ValidationMessages.propertiesのメッセージを修正したため、
 
 **[変更方法]**
 
-DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、
-DaoCollector、DaoValidateCollectorのデータ取得メソッド(next/getNext/getCurrent)からスローされる例外が変更されたことに伴い、
+DaoCollectorPrePostProcess#postprocessExceptionのメソッド引数に渡される例外、および、\
+DaoCollector、DaoValidateCollectorのデータ取得メソッド(next/getNext/getCurrent)からスローされる例外が変更されたことに伴い、\
 例外処理に影響がないか十分確認し、影響がある場合は適切に対応してください。
