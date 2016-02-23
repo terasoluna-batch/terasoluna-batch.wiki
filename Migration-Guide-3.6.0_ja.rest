@@ -1392,6 +1392,8 @@ MessageAccessorに置き換えてください。
     }
   }
 
+\
+
  .. warning:: **MessageUtilとMessageAccessorの挙動の違いについて**
 
     | 引数で与えられたキーを元に\messageSourceからメッセージ本文が引き当てられなかった場合、それぞれ以下の\
