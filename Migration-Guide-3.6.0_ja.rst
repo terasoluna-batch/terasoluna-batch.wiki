@@ -18,7 +18,7 @@
 * | MyBatis3.2.xの問題が顕在化している、または、その可能性がある。
   | 特に重要なFixについては、以下を参照してください。
   | https://github.com/mybatis/mybatis-3/issues/224
-* これからバッチアプリケーション開発が本格化する。
+* | これからバッチアプリケーション開発が本格化する。
 
 本リリースの主な変更点は以下となります。
 
@@ -31,6 +31,7 @@ Spring IO Platformのバージョンを1.1.3.RELEASEから2.0.1.RELEASEへバー
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Spring IO Platformのバージョンを1.1.3.RELEASEから2.0.1.RELEASEへバージョンアップしています。\
 このバージョンアップに伴い、以下の依存ライブラリのバージョンが変更になります。
+
 
 .. list-table::
     :header-rows: 1
@@ -160,11 +161,12 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       - N/A
       - 依存性削除(※1)
 
-.. note:: **※1の依存性削除について**
+\
 
-  | terasoluna-commonsを単独使用、またはTERASOLUNA Server Framework for Java（Rich版）と併用している場合のみ影響します。
+ .. note:: **※1の依存性削除について**
 
-.. _inner-structure-change-label:
+    | terasoluna-commonsを単独使用、またはTERASOLUNA Server Framework for Java（Rich版）と併用している場合のみ影響します。
+
 
 内部構造の変更
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -174,7 +176,7 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 
 .. list-table::
     :header-rows: 1
-    :widths: 30 30 100
+    :widths: 20 15 65
 
     * - クラス・インタフェース名
       - 変更内容
@@ -190,10 +192,12 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       - AsyncJobWorkerImplへ移管したため。
     * - BatchThreadPoolTaskExecutor
       - 削除
-      - Spring FrameworkのThreadPoolTaskExecutorへ移管したため。
+      - | Spring Frameworkの
+        | ThreadPoolTaskExecutorへ移管したため。
     * - RetryableExecuteException
       - 削除
-      - 例外発生をトリガとしたリトライ処理をAdminConnectionRetryInterceptorへ移管したため。
+      - | 例外発生をトリガとしたリトライ処理を
+        | AdminConnectionRetryInterceptorへ移管したため。
     * - AbstractJobBatchExecutor
       - 削除
       - AsyncJobOperatorImpl、AsyncJobLauncherImplに移管したため。
@@ -208,25 +212,30 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       - AbstractTransactionBLogicに移管したため。
     * - EventConstants
       - 削除
-      - ステータスに応じた処理をJobControlFinder、JobStatusChangerに移管したため。
+      - | ステータスに応じた処理をJobControlFinder
+        | JobStatusChangerに移管したため。
     * - JobComponent
       - 削除
       - @Componentを利用する方法に一本化したため。
     * - GenericBeanFactoryAccessorEx
       - 削除
-      - @JobComponentアノテーション削除に伴い、本機能をSpring FrameworkのComponent scanに移管したため。
+      - | @JobComponentアノテーション削除に伴い、
+        | 本機能をSpring FrameworkのComponent scanに移管したため。
     * - BatchException
-      - 一部メソッドの非推奨化
+      - | 一部メソッドの
+        | 非推奨化
       - MessageUtilの非推奨化に合わせたため。
     * - MessageUtil
       - 非推奨化
       - MessageAccessorを利用する方法に一本化したため。
     * - DateUtil#getSystemTime()
       - 非推奨化
-      - java.util.CalendarあるいはJoda-Timeのorg.joda.time.DateTime等で代替可能であるため。
+      - | java.util.CalendarあるいはJoda-Timeの
+        | org.joda.time.DateTime等で代替可能であるため。
     * - ThreadGroupApplicationContextHolder
       - 非推奨化
-      - ApplicationContextをスレッドグループではなく、スレッド単位で持回るよう変更したため。
+      - | ApplicationContextをスレッドグループではなく、
+        | スレッド単位で持回るよう変更したため。
     * - AdminConnectionRetryInterceptor
       - 新規追加
       - 内部構造変更のため。
@@ -323,8 +332,6 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
     | **推奨** : 対応しない場合であっても動作には影響を与えませんが、今後の保守の観点から対応すべき手順です。
     | **任意** : 対応しない場合であっても動作には影響を与えない、任意の手順です。
 
-
-.. tabularcolumns:: |p{0.10\linewidth}|p{0.30\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|p{0.20\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 10 75 15
@@ -364,7 +371,7 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       - **条件付き必須**
     * - 11.
       - 非推奨化クラスに依存した機能の移行
-      - **推奨**
+      - **条件付き必須**
     * - 12.
       - プロパティファイル（dozer.properties）の追加
       - **推奨**
@@ -375,9 +382,8 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 [Step 1] 依存ライブラリ定義(pom.xml)の更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* TERASOLUNA Batch Framework for Java (3.6.0)の共通ライブラリと依存ライブラリを更新してください。
+TERASOLUNA Batch Framework for Javaの共通ライブラリと依存ライブラリを更新してください。
 
-.. tabularcolumns:: |p{0.35\linewidth}|p{0.25\linewidth}|p{0.25\linewidth}|p{0.15\linewidth}|
 .. list-table::
     :header-rows: 1
     :widths: 35 25 25 15
@@ -386,7 +392,7 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       - 変更前のバージョン
       - 変更後のバージョン
       - 備考
-    * - TERASOLUNA Batch Framework for Java (3.5.x) Library
+    * - TERASOLUNA Batch Framework for Java Library
       - 3.5.2.RELEASE
       - **3.6.0.RELEASE**
       -
@@ -398,14 +404,11 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 
 **[手順の必要なケース]**
 
-  * この対応は必須になります。
+この対応は必須です。
 
 **[変更方法]**
 
-  #. プロジェクトのpom.xmlを更新します。
-
-
-#. **pom.xmlの更新**
+プロジェクトのpom.xmlを更新します。
 
 * <properties>セクションの<terasoluna-fw-batch.version>のプロパティ値を\
   3.5.2.RELEASEから3.6.0.RELEASEに変更してください。
@@ -503,13 +506,12 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
   <!-- omitted -->
  </dependencies>
 
-.. _step2-label:
 
 [Step 2] 管理用Bean定義ファイル(AdminContext.xml, AdminDataSource.xml)の更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は必須になります。
+この対応は必須です。
 
 **[変更方法]**
 
@@ -740,19 +742,19 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 
 * 3.6.0新規機能の以下Bean定義を追加します。
 
-  #. batch.propertiesによるプロパティ値置換定義(property-placeholder)
-  #. MessageUtil
-  #. blogicExceptionHandlerResolver
-  #. blogicApplicationContextResolver
-  #. blogicResolver
-  #. blogicExecutor
-  #. blogicParamConverter
-  #. syncJobOperator
-  #. asyncJobWorker
-  #. batchTaskExecutor
-  #. asyncJobLauncher
-  #. asyncBatchStopper
-  #. asyncJobOperator
+  - batch.propertiesによるプロパティ値置換定義(property-placeholder)
+  - MessageUtil
+  - blogicExceptionHandlerResolver
+  - blogicApplicationContextResolver
+  - blogicResolver
+  - blogicExecutor
+  - blogicParamConverter
+  - syncJobOperator
+  - asyncJobWorker
+  - batchTaskExecutor
+  - asyncJobLauncher
+  - asyncBatchStopper
+  - asyncJobOperator
 
 【変更前】
 
@@ -867,23 +869,27 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
     <constructor-arg index="2" ref="asyncBatchStopper" />
   </bean>
 
-.. note:: **共通コンテキストの一元化について**
+\
 
-  | バージョン3.5.2まで、共通コンテキストファイル(commonContext.xml)、データソース定義ファイル(dataSource.xml)は
-  | ジョブ実行単位で毎回ApplicationContextインスタンスを生成し動作していましたが、
-  | 3.6.0からBlogicApplicationContextResolverにより、一度だけ生成し各ジョブ間で共有できるようになりました。
-  | これらのファイル内でユーザー独自の共通機能が定義されており、ジョブの実行単位間で併用できない設計の場合はcommonContextClassPathのプロパティ要素を削除してください。
-  | 詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
+ .. note:: **共通コンテキストの一元化について**
 
-.. note:: **batchTaskExecutorの設定変更について**
+    | バージョン3.5.2まで、共通コンテキストファイル(commonContext.xml)、データソース定義ファイル(dataSource.xml)は
+    | ジョブ実行単位で毎回ApplicationContextインスタンスを生成し動作していましたが、
+    | 3.6.0からBlogicApplicationContextResolverにより、一度だけ生成し各ジョブ間で共有できるようになりました。
+    | これらのファイル内でユーザー独自の共通機能が定義されており、ジョブの実行単位間で併用できない設計の場合はcommonContextClassPathのプロパティ要素を削除してください。
+    | 詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
 
-  | batchTaskExecutorの定義名は3.5.2から変更がありませんが、使用するクラス(ThreadPoolTaskExecutor)が変更となります。
-  | 現在使用しているcorePoolSize,maxPoolSizeの値に基づき、pool-sizeとqueue-capacityの再設定が必要です。
-  | これら設定値の詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
+\
+
+ .. note:: **batchTaskExecutorの設定変更について**
+
+    | batchTaskExecutorの定義名は3.5.2から変更がありませんが、使用するクラス(ThreadPoolTaskExecutor)が変更となります。
+    | 現在使用しているcorePoolSize,maxPoolSizeの値に基づき、pool-sizeとqueue-capacityの再設定が必要です。
+    | これら設定値の詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
 
 **管理用データソースBean定義ファイル定義(AdminDataSource.xml)の更新**
 
-* 3.6.0新規機能の記述を追加します。
+3.6.0新規機能の記述を追加します。
 
 【変更前】
 
@@ -937,27 +943,29 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
   </aop:config>
   -->
 
-.. note:: **DBリトライ機能の有効化（XMLのコメントイン）について**
+\
 
-  | DB接続リトライを使用している場合はadminConnectionRetryInterceptor定義をコメントインする必要があります。
-  | batch.propertiesでbatchTaskExecutor.dbAbnormalRetryMaxに1以上の値が設定されているとき、DB接続リトライを使用していると判定することができます。
-  | DB接続リトライの機能詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
+ .. note:: **DBリトライ機能の有効化（XMLのコメントイン）について**
+
+    | DB接続リトライを使用している場合はadminConnectionRetryInterceptor定義をコメントインする必要があります。
+    | batch.propertiesでbatchTaskExecutor.dbAbnormalRetryMaxに1以上の値が設定されているとき、DB接続リトライを使用していると判定することができます。
+    | DB接続リトライの機能詳細は「TERASOLUNA Batch Framework for Java ver3.x本体説明書」の『BL-02 非同期型ジョブ実行機能』を参照してください。
 
 
 [Step 3] 管理用SQLマッピングファイル(SystemOracleDao.xml、SystemPostgreSQLDao.xml)の更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は必須になります。
+この対応は必須です。
 
 **[変更方法]**
 
-* SystemOracleDao.xml、SystemPostgreSQLDao.xmlを更新します。
+SystemOracleDao.xml、SystemPostgreSQLDao.xmlを更新します。
 
-  * id="selectJobList"であるselect要素からwhere句のifブロックを削除します。
-  * id="updateJobTable"であるupdate要素の#{updDateTime}を **SystemOracleDao.xmlはCURRENT_TIMESTAMP、SystemPostgreSQLDao.xmlはSTATEMENT_TIMESTAMP()** に置換します。
- 
- (以下はSystemPostgreSQLDao.xmlの例です。)
+#. id="selectJobList"であるselect要素からwhere句のifブロックを削除します。
+#. id="updateJobTable"であるupdate要素の#{updDateTime}を **SystemOracleDao.xmlはCURRENT_TIMESTAMP、SystemPostgreSQLDao.xmlはSTATEMENT_TIMESTAMP()** に置換します。
+
+(以下はSystemPostgreSQLDao.xmlの例です。)
 
 【変更前】
 
@@ -1048,13 +1056,15 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は「:ref:`step2-label`」で管理用Bean定義ファイル（ApplicationContext.xml）のblogicApplicationContextResolverで\
-  commonContextClassPathプロパティに共通コンテキスト（commonContext.xml）およびデータソース定義(dataSource.xml)\
-  を設定した場合はジョブBean定義ファイルから、これらのインポート対象を削除します。
+「`[Step 2] 管理用Bean定義ファイル(AdminContext.xml, AdminDataSource.xml)の更新`_」において、
+管理用Bean定義ファイル(ApplicationContext.xml)に定義されているblogicApplicationContextResolverの\
+commonContextClassPathプロパティに共通コンテキスト(commonContext.xml)およびデータソース定義(dataSource.xml)を設定した場合は必須です。
+
+
 
 **[変更方法]**
 
-* import要素によるインポート対象としているcommonContext.xml、dataSource.xmlの2つを削除します。
+import要素によるインポート対象としているcommonContext.xml、dataSource.xmlの2つを削除します。
 
 【変更前】
 
@@ -1076,20 +1086,21 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は必須になります。
+この対応は必須です。
 
 **[変更方法]**
 
-* messageSource定義のbasenamesプロパティからValidationMessagesを除外し、beanValidator定義のvalidationMessageSourceプロパティを削除します。
-
-  * 3.6.0より、messageSourceで使用される以下2つのプロパティファイルの役割を明確に分離したため、定義変更が必要となります。
-
-    * ValidationMessages.propertiesはBean Validatorによる入力チェックエラーメッセージを定義します。
-    * application-messagesはビジネスロジック内で出力されるメッセージを定義します。
-
+* 共通コンテキストファイル(commonContext.xml)を更新します。
 * データソース定義ファイル(dataSource.xml)を更新します。
 
-**messageSource定義のbasenamesプロパティからValidationMessagesを除外し、beanValidator定義のvalidationMessageSourceプロパティを削除します。**
+**共通コンテキストファイル(commonContext.xml)の更新**
+
+messageSource定義のbasenamesプロパティからValidationMessagesを除外し、beanValidator定義のvalidationMessageSourceプロパティを削除します。
+
+* 3.6.0より、messageSourceで使用される以下2つのプロパティファイルの役割を明確に分離したため、定義変更が必要となります。
+
+  * ValidationMessages.propertiesはBean Validatorによる入力チェックエラーメッセージを定義します。
+  * application-messages.propertiesはビジネスロジック内で出力されるメッセージを定義します。
 
 【変更前】
 
@@ -1124,32 +1135,33 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
       class="org.springframework.validation.beanvalidation.LocalValidatorFactoryBean">
   </bean>
 
-**データソース定義ファイル(dataSource.xml)を更新します。**
+**データソース定義ファイル(dataSource.xml)の更新**
 
-データソース定義ファイル(dataSource.xml)の変更内容は実行環境に依存するため、省略します。
+データソース定義ファイル(dataSource.xml)の変更内容は実行環境に依存するため、省略します。\
 詳細については以下注釈を参照してください。
 
-.. note:: **共通コンテキスト一元化に伴うDB接続プール設定の考慮について**
+ .. note:: **共通コンテキスト一元化に伴うDB接続プール設定の考慮について**
 
-  | 以前のバージョンでは、データソース定義ファイル(dataSource.xml)で設定されるDB接続プールの設定は個々のジョブに対する値でした。
-  | 「:ref:`step2-label`」でデータソース定義ファイル(dataSource.xml)によるApplicationContextがバッチアプリケーション全体で共用されるようになった結果、多重実行されるジョブ間においてDB接続プールが共用されます。
-  | このため、DB接続プールの設定が「最大多重のジョブ実行時に耐えうる値」として十分であるかご確認ください。
-
+    | 以前のバージョンでは、データソース定義ファイル(dataSource.xml)で設定されるDB接続プールの設定は個々のジョブに対する値でした。
+    | 「`[Step 2] 管理用Bean定義ファイル(AdminContext.xml, AdminDataSource.xml)の更新`_」によって
+    | データソース定義ファイル(dataSource.xml)によるApplicationContextがバッチアプリケーション全体で共用されるようになった結果、
+    | 多重実行されるジョブ間においてDB接続プールが共用されます。
+    | このため、DB接続プールの設定が「最大多重のジョブ実行時に耐えうる値」として十分であるかご確認ください。
 
 [Step 6] プロパティファイル(batch.properties)の更新
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* バッチアプリケーション上の動作には影響がありませんが、3.6.0から不要となる設定のため\
-  当該のプロパティを削除することを推奨します。
+この対応を行わなくてもバッチアプリケーションの動作には影響ありませんが、\
+3.6.0から不要となる設定のため、当該のプロパティを削除することを推奨します。
 
 **[変更方法]**
 
-* 設定不要となった以下プロパティについて削除を行います。
+設定不要となった以下プロパティについて削除を行います。
 
 【変更前】
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   # omitted
   messageAccessor.default=msgAcc
@@ -1161,7 +1173,7 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 
 【変更後】
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   # no definition
 
@@ -1169,28 +1181,29 @@ MyBatisのバージョンを3.2.8から3.3.0へバージョンアップしてい
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* Bean Validatorによる独自の入力チェックエラーメッセージの定義をアプリケーションメッセージ定義ファイル(application-messages.properties)に
-  記載している場合、Bean Validatorメッセージ定義ファイル(ValidationMessages.properties)へ記述内容を移動します。
-  既に入力チェックエラーメッセージの定義がBean Validatorメッセージ定義ファイルにのみ記述されている場合、
-  あるいは独自メッセージ定義を使用していない場合はこの対応は不要です。
+Bean Validatorによる独自の入力チェックエラーメッセージの定義を\
+アプリケーションメッセージ定義ファイル(application-messages.properties)に記載している場合は必須です。
+
+既に入力チェックエラーメッセージの定義がBean Validatorメッセージ定義ファイルにのみ記述されている場合、\
+あるいは独自メッセージ定義を使用していない場合はこの対応は不要です。
 
 **[変更方法]**
 
-* アプリケーションメッセージ定義ファイル(application-messages.properties)から、\
-  Bean Validatorメッセージ定義ファイル(ValidationMessages.properties)へ
-  入力チェックエラーメッセージを移動します。
+アプリケーションメッセージ定義ファイル(application-messages.properties)から、\
+Bean Validatorメッセージ定義ファイル(ValidationMessages.properties)へ\
+入力チェックエラーメッセージを移動します。
 
 【変更前】
 
 application-messages.properties
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   xxx.xxx.AssertSpecial.message = special assert message
 
 ValidationMessages.properties
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   # no definition
 
@@ -1198,13 +1211,13 @@ ValidationMessages.properties
 
 application-messages.properties
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   # no definition
 
 ValidationMessages.properties
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   xxx.xxx.AssertSpecial.message = special assert message
 
@@ -1212,19 +1225,19 @@ ValidationMessages.properties
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は任意です。
+この対応は任意です。
 
 **[変更方法]**
 
-* Bean Validatorメッセージ定義ファイル(ValidationMessages.properties)の
-  メッセージキーで、以下のパッケージ名から始まるものをコメントアウトします。
+Bean Validatorメッセージ定義ファイル(ValidationMessages.properties)の\
+メッセージキーで、以下のパッケージ名から始まるものをコメントアウトします。
 
-  * javax.validation.constraints
-  * org.hibernate.validator.constraints
+* javax.validation.constraints
+* org.hibernate.validator.constraints
 
 【変更前】
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   javax.validation.constraints.AssertFalse.message = must be false
   javax.validation.constraints.AssertTrue.message  = must be true
@@ -1235,7 +1248,7 @@ ValidationMessages.properties
 
 【変更後】
 
-.. code-block:: jproperties
+.. code-block:: properties
 
   # javax.validation.constraints.AssertFalse.message = must be false
   # javax.validation.constraints.AssertTrue.message  = must be true
@@ -1249,18 +1262,17 @@ ValidationMessages.properties
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は起動シェル・batファイルで、同期・非同期ジョブ実行機能終了時に\
-  **フレームワークからの異常終了ステータスを-1で返却されることを前提とした** 判定
-  がある場合に対応が必須となります。
+起動シェル・batファイルで、同期・非同期ジョブ実行機能終了時に\
+**フレームワークからの異常終了ステータスを-1で返却されることを前提とした** 判定がある場合は必須です。
 
 **[変更方法]**
 
-* バージョン3.5.2までフレームワーク内部動作で異常終了を検知した場合、プロセスリターンコードとして-1、または255を返却していましたが、\
-  OS・処理系によってはリターンコードとして負数が扱えないため、255に一本化しています。
-  このため、 **-1を含む範囲で判定が行われている箇所は255が返却される想定として書き換える** 必要があります。
-  なお、正常終了のみをホワイトリスト化しており、正常終了値に255を含んでいない場合、対応は不要です。
+バージョン3.5.2までフレームワーク内部動作で異常終了を検知した場合、プロセスリターンコードとして-1、または255を返却していましたが、\
+OS・処理系によってはリターンコードとして負数が扱えないため、255に一本化しています。\
+このため、 **-1を含む範囲で判定が行われている箇所は255が返却される想定として書き換える** 必要があります。\
+なお、正常終了のみをホワイトリスト化しており、正常終了値に255を含んでいない場合、対応は不要です。
 
-  以下はbatファイルによる起動スクリプトの記述例です。
+以下はbatファイルによる起動スクリプトの記述例です。
 
 【変更前】
 
@@ -1286,15 +1298,15 @@ ValidationMessages.properties
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は3.6.0で **削除** となった\「:ref:`inner-structure-change-label`」の
-  クラス・インタフェースを使用している場合に必須となります。
+3.6.0で **削除** となった\「`内部構造の変更`_」の\
+クラス・インタフェースを使用している場合は必須です。
 
 **[変更方法]**
 
-* 以下のクラスは拡張ポイントやビジネスロジック内部での使用を目的とした機能であったため、個別に説明します。
+以下のクラスは拡張ポイントやビジネスロジック内部での使用を目的とした機能であったため、個別に説明します。
 
-  * JobComponent
-  * BatchServant
+* JobComponent
+* BatchServant
 
 **JobComponent**
 
@@ -1333,17 +1345,17 @@ AsyncJobWorker(Impl)にBatchServantの拡張内容を移植したクラスを作
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 **[手順の必要なケース]**
 
-* この対応は3.6.0で **非推奨化** となった「:ref:`inner-structure-change-label`」の\
-  クラス・インタフェースを使用している場合に必須となります。
+3.6.0で **非推奨化** となった「`内部構造の変更`_」の\
+クラス・インタフェースを使用している場合は必須です。
 
 **[変更方法]**
 
-* 非推奨化機能のうち以下3つはビジネスロジック内部で使用される可能性があるため、
-  代替方法について個別に説明します。
+非推奨化機能のうち以下3つはビジネスロジック内部で使用される可能性があるため、\
+代替方法について個別に説明します。
 
-  * MessageUtil
-  * ThreadGroupApplicationContextHolder
-  * BatchException
+* MessageUtil
+* ThreadGroupApplicationContextHolder
+* BatchException
 
 **MessageUtil**
 
@@ -1380,19 +1392,18 @@ MessageAccessorに置き換えてください。
     }
   }
 
-.. warning:: **MessageUtilとMessageAccessorの挙動の違いについて**
+ .. warning:: **MessageUtilとMessageAccessorの挙動の違いについて**
 
-  引数で与えられたキーを元に\messageSourceからメッセージ本文が引き当てられなかった場合、それぞれ以下の\
-  動作となる点に注意してください。
-
-  * MessageUtil: "Message not found. CODE:[メッセージキー]" というメッセージが返却される。
-  * MessageAccessor: NoSuchMessageExceptionがスローされる。
+    | 引数で与えられたキーを元に\messageSourceからメッセージ本文が引き当てられなかった場合、それぞれ以下の\
+    | 動作となる点に注意してください。
+    |  **MessageUtil** : "Message not found. CODE:[メッセージキー]" というメッセージが返却される。
+    |  **MessageAccessor** : NoSuchMessageExceptionがスローされる。
 
 **ThreadGroupApplicationContextHolder**
 
 ビジネスロジック内で本クラスを使用している場合は、\
-ApplicationContextAware#setApplicationContext()を実装することにより
-ApplicationContextをインジェクションすることが可能であるため、
+ApplicationContextAware#setApplicationContext()を実装することにより\
+ApplicationContextをインジェクションすることが可能であるため、\
 この方法を代替とします。
 
 【変更前】
@@ -1427,19 +1438,19 @@ ApplicationContextをインジェクションすることが可能であるた�
     }
   }
 
-.. note:: **ThreadGroupApplicationContextHolder使用上の考慮点**
+\
 
-  3.6.0からThreadGroupApplicationContextHolderは\
-  ビジネスロジックと同一スレッド内でのみ、ジョブ実行時の\
-  ApplicationContextを取得することができます。
+ .. note:: **ThreadGroupApplicationContextHolder使用上の考慮点**
 
-  ビジネスロジックとは異なるスレッドで動作する箇所において\
-  ThreadGroupApplicationContextHolderを使用している場合は別途修正が\
-  必要となります。
+    | 3.6.0からThreadGroupApplicationContextHolderはビジネスロジックと同一スレッド内でのみ、
+    | ジョブ実行時のApplicationContextを取得することができます。
+    |
+    | ビジネスロジックとは異なるスレッドで動作する箇所において\
+    | ThreadGroupApplicationContextHolderを使用している場合は別途修正が必要となります。
 
 **BatchException**
 
-本クラスが提供するメソッドのうちmessageIdを引数に取るメソッドは非推奨となりました。
+本クラスが提供するメソッドのうちmessageIdを引数に取るメソッドは非推奨となりました。\
 BatchExceptionインスタンスを生成する前にメッセージを解決することで代替するよう変更してください。
 
 【変更前】
@@ -1474,37 +1485,38 @@ BatchExceptionインスタンスを生成する前にメッセージを解決す
 
 **[手順の必要なケース]**
 
-  * この対応は推奨手順です。
-  * 対応を行わない場合アプリケーションの動作には影響を与えませんが、起動時に\
-    警告ログが出力されます。
+この対応を行わなくてもバッチアプリケーションの動作には影響ありませんが、\
+起動時に警告ログが出力されるため、プロパティファイルを追加しておくことを推奨します。
 
 .. code-block:: none
 
-  [2016/02/16 18:11:24] [main] [o.d.c.GlobalSettings  ] [WARN ] Dozer configuration file not found: dozer.properties.  Using defaults for all Dozer global properties.
+  [2016/02/16 18:11:24] [main] [o.d.c.GlobalSettings  ] [WARN ] 
+   Dozer configuration file not found: dozer.properties.  Using defaults for all Dozer global properties.
 
 **[変更方法]**
 
-  #. プロジェクトのルートフォルダ/src/main/resources/配下にdozer.properties（空ファイル）を追加します。
-     (変更方法は簡易であるため、対応前後の例は省略します。)
+プロジェクトのルートフォルダ/src/main/resources/配下にdozer.properties（空ファイル）を追加します。\
+(変更方法は簡易であるため、対応前後の例は省略します。)
 
 [Step 13] ResultHandler使用箇所の型パラメータ追加
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 **[手順の必要なケース]**
 
-  * この対応は任意手順です。
-  * 本バージョンから使用されるMyBatis3.3.0では、DB参照結果を取得する\
-    インタフェースであるResultHandler宣言で総称型（Generic type）を指定するようになりました。
-    http://www.mybatis.org/mybatis-3/ja/java-api.html
-  * この対応を行わない場合、アプリケーションの動作には影響がありませんが、\
-    ビルド環境下によってはコンパイル時に警告(Class is a raw type.～)が\
-    報告される原因となります。
+この対応は任意です。\
+本バージョンから使用されるMyBatis3.3.0では、DB参照結果を取得する\
+インタフェースであるResultHandler宣言で総称型（Generic type）を指定するようになりました。\
+http://www.mybatis.org/mybatis-3/ja/java-api.html
+
+この対応を行わない場合、アプリケーションの動作には影響がありませんが、\
+ビルド環境下によってはコンパイル時に警告(Class is a raw type.～)が\
+報告される原因となります。
 
 **[変更方法]**
 
-  #. Daoインタフェースを対象にResultHandlerの使用箇所をgrepコマンド等で抽出します。
-     (実施例は省略します。)
-  #. ResultHandlerの使用箇所にDB参照結果のDTOを型パラメータとして指定します。
+#. Daoインタフェースを対象にResultHandlerの使用箇所をgrepコマンド等で抽出します。\
+   (実施例は省略します。)
+#. ResultHandlerの使用箇所にDB参照結果のDTOを型パラメータとして指定します。
 
 ここで指定する型パラメータ名は、SELECT文の結果がマッピングされるDTO型を指定します。
 
@@ -1551,8 +1563,10 @@ mavenコマンドを使用してdistributionファイルを再生成しない場
 
  .. note:: **distributionファイルについて**
 
-  | 作成したプロジェクトを実行ファイルとしてパッケージングする際に作成されるファイルです。このファイルを展開すると、実行時に必要なライブラリ(jar)がlibフォルダ配下に配置されています。
+    | 作成したプロジェクトを実行ファイルとしてパッケージングする際に作成されるファイルです。このファイルを展開すると、実行時に必要なライブラリ(jar)がlibフォルダ配下に配置されています。
+
+\
 
  .. note:: **distributionファイルを作成する方法**
 
-  | distributionファイルを再作成するには、``mvn package`` コマンドを実行してください。
+    | distributionファイルを再作成するには、``mvn package`` コマンドを実行してください。
