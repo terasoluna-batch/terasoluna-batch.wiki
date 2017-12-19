@@ -13,3 +13,4 @@ Migrating Guide
 * `3.5.2 to 3.6.0 <Migration-Guide-3.6.0_ja>`_
 * `3.6.0 to 3.6.1 <Migration-Guide-3.6.1_ja>`_
 * `3.6.1 to 3.6.2 <Migration-Guide-3.6.2_ja>`_
+* `3.6.2 to 3.6.3 <Migration-Guide-3.6.3_ja>`_
