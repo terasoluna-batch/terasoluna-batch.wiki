@@ -39,23 +39,23 @@ Spring Frameworkのバージョンを4.3.14.RELEASEへバージョンアップ�
       -
     * - spring-context
       - 4.3.11.RELEASE
-      - 4.2.14.RELEASE
+      - 4.3.14.RELEASE
       -
     * - spring-core
       - 4.3.11.RELEASE
-      - 4.2.14.RELEASE
+      - 4.3.14.RELEASE
       -
     * - spring-expression
       - 4.3.11.RELEASE
-      - 4.2.14.RELEASE
+      - 4.3.14.RELEASE
       -
     * - spring-jdbc
       - 4.3.11.RELEASE
-      - 4.2.14.RELEASE
+      - 4.3.14.RELEASE
       -
     * - spring-tx
       - 4.3.11.RELEASE
-      - 4.2.14.RELEASE
+      - 4.3.14.RELEASE
       -
 
 非同期ジョブ実行時のBean初期処理を同期化
