@@ -1,3 +1,19 @@
+.. list-table::
+   :class: nexus-warning-box
+   :widths: 7 93
+   :width: 100%
+
+   * - Warning
+     - 現在、repo.terasoluna.org（Nexus）の提供を一時的に停止しております。
+       昨今、さまざまなミドルウェアやソフトウェアに重大な脆弱性が複数見つかっていることを受けて、予防的な措置としてNexusを停止し、基盤のアップデートを進めております。
+       これに伴い現在以下のバージョンの資材が取得できない状態となっています。
+
+       - 3.5.0.RELEASE / 3.5.1.RELEASE / 3.5.2.RELEASE
+       - 3.6.0.RELEASE / 3.6.1.RELEASE / 3.6.2.RELEASE / 3.6.3.RELEASE / 3.6.4.RELEASE / 3.6.5.RELEASE
+
+       復旧予定は未定です。
+
+
 Migrating Guide
 ================================================================================
 
